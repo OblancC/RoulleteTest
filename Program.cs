@@ -22,7 +22,7 @@ using RouletteGame.Services;
 
 Console.WriteLine("=== JOGO DE ROLETA - APOSTAS MÚLTIPLAS ===\n");
 
-var services = new Roleta();
+var services = new RouletteService();
 var bets =new List<Bet>
 {
     new Bet { type = BetType.Even, Amount = 50 },

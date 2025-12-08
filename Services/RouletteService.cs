@@ -6,7 +6,7 @@ using RouletteGame.Models;
 
 namespace RouletteGame.Services
 {
-    public class Roleta
+    public class RouletteService
     {
         private readonly Random _random = new Random();
         public Result Spin()
@@ -20,39 +20,48 @@ namespace RouletteGame.Services
         {
             if(result.Numero == 0 && bet.type != BetType.numero) return 0;
 
+            if (!int.TryParse(bet.valor, out int valorApostadoNumerico))
+            {
+                return 0; 
+            }
+
             switch (bet.type)
             {
                 case BetType.numero:
-                    if(int.Parse(bet.valor) == result.Numero)
+                    if(valorApostadoNumerico == result.Numero)
                     {
                         return bet.Amount * 36;
                     }
                     break;
                 case BetType.Even:
-                    if(result.Numero % 2 == 0 && result.Numero != 0)
+                    if(result.Numero % 2 == 0)
                     {
                         return bet.Amount*2;
                     }
                     break;
                 case BetType.Odd:
-                    if(result.Numero % 3 == 0 && result.Numero != 0)
+                    if(result.Numero % 2 != 0)
                     {
                         return bet.Amount*2;
                     }
                     break;
                 case BetType.Column:
-                    if(result.Numero >=1 && result.Numero <= 12)
+                    bool venceuDuzia = false;
+
+                    if (valorApostadoNumerico == 1 && result.Numero >= 1 && result.Numero <= 12)
+                        venceuDuzia = true;
+                    else if (valorApostadoNumerico == 2 && result.Numero >= 13 && result.Numero <= 24)
+                        venceuDuzia = true;
+                    else if (valorApostadoNumerico == 3 && result.Numero >= 25 && result.Numero <= 36)
+                        venceuDuzia = true;
+
+                    if (venceuDuzia)
                     {
-                        return bet.Amount*3;
-                    }if(result.Numero >=13 && result.Numero <= 24){
-                        return bet.Amount*3;
-                    }if(result.Numero >=25 && result.Numero <= 36)
-                    {
-                        return bet.Amount*3;
+                        return bet.Amount * 3; 
                     }
                     break;
             }
-        return result.Numero;
+        return 0;
         }
     }
 }
